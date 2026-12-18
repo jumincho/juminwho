@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1540" />
+    <meta name="robots" content="noindex" />
+    <title>Poster · Forward-Looking Guidance for Iterative RAG in Multi-Hop QA · CIKM 2026</title>
+    <!--
+      The CIKM 2026 poster: A0 portrait (841 × 1189 mm), printed from this page by `npm run poster`.
+      It is laid out on a 1540 px wide canvas (1 px is about 0.55 mm, so a size in px is about 1.55
+      times that size in pt on the print) and scaled up to the paper only when the PDF is made.
+      It is not part of the site build.
+    -->
+  </head>
+  <body>
+    <main class="poster">
+      <header class="ps-head">
+        <div class="ps-logo-tile">
+          <img class="ps-logo" src="./assets/cikm-2026-logo.png" width="964" height="740" alt="CIKM 2026, Rome, Italy" />
+        </div>
+        <div class="ps-heading">
+          <h1>
+            <span class="ps-title-main">Forward-Looking Guidance</span>
+            <span class="ps-title-line">for Iterative RAG in Multi-Hop Question Answering</span>
+          </h1>
+          <p class="ps-authors">
+            Jumin Cho<sup>1</sup>, Chanjun Park<sup>2</sup>, Seung-Hoon Na<sup>3</sup>, Hyun-Je Song<sup>1</sup>
+          </p>
+          <p class="ps-affil">
+            <span><sup>1</sup>Jeonbuk National University</span>
+            <span><sup>2</sup>Soongsil University</span>
+            <span><sup>3</sup>Ulsan National Institute of Science and Technology</span>
+          </p>
+        </div>
+        <figure class="ps-qr">
+          <div id="qr" class="ps-qr-code" role="img" aria-label="QR code for the project page"></div>
+          <figcaption>Project page</figcaption>
+        </figure>
+      </header>
+
+      <!-- The paper in one box: the task, the problem, the idea. Results come below. -->
+      <section class="ps-highlights">
+        <div class="ps-hl-text">
+          <p class="ps-headline">Let each step see<br /> <em>the rest of the plan.</em></p>
+          <ul class="ps-hl-list">
+            <li>
+              <b>Multi-hop QA</b> answers questions whose evidence is spread across several documents, so a single retrieval step often falls short.
+            </li>
+            <li>
+              <b>Iterative RAG</b> repeats retrieval, extraction and reasoning. <span class="ps-nowrap">Planning-based</span> variants follow a plan <span class="m"><i>o</i><sub>1</sub>, …, <i>o</i><sub><i>n</i></sub></span> written in advance.
+            </li>
+            <li>
+              <b>But each step sees only its own operation.</b> Its output can satisfy that step and still miss what a later step needs.
+            </li>
+            <li>
+              <b>Forward-looking guidance (FG)</b> lets each step also read the operations still ahead,
+              <span class="m"><i>G</i><sub><i>i</i></sub> = (<i>o</i><sub><i>i</i>+1</sub>, …, <i>o</i><sub><i>n</i></sub>)</span>: no extra model calls, no extra retrieval.
+            </li>
+          </ul>
+        </div>
+        <div class="ps-teaser"><div id="hero-visual" class="hero-visual"></div></div>
+      </section>
+
+      <div class="ps-columns">
+        <div class="ps-col">
+          <section class="ps-section">
+            <h2><span class="ps-num">1</span>Motivation</h2>
+            <p class="ps-text">In planning-based methods, each step resolves only its own operation.</p>
+            <div class="ps-panel ps-figure"><div id="fig-motivation"></div></div>
+            <p class="ps-text">
+              FG leaves the retrieval query as it is, so both runs read the same documents for <span class="m"><i>o</i><sub>1</sub></span>. What changes is what the
+              output of <span class="m"><i>o</i><sub>1</sub></span> keeps for <span class="m"><i>o</i><sub>2</sub></span>.
+            </p>
+          </section>
+
+          <section class="ps-section">
+            <h2><span class="ps-num">2</span>Forward-looking guidance</h2>
+            <p class="ps-text">
+              At step <span class="m"><i>i</i></span>, the remaining plan <span class="m"><i>G</i><sub><i>i</i></sub></span> is appended
+              (<span class="op">⊕</span>) to a module’s input:
+            </p>
+            <div class="ps-eqs">
+              <p class="ps-eq is-off">
+                <span class="m"><i>D</i><sub><i>i</i></sub> = Retrieve(<i>o</i><sub><i>i</i></sub><span class="ins"><span class="op">⊕</span><i>G</i><sub><i>i</i></sub></span>, <svg class="ps-cal" viewBox="0 -789 771 932" role="img" aria-label="calligraphic D, the corpus"><path transform="scale(1 -1)" d="M37 475Q28 475 23 479Q18 483 19 489Q19 490 20 492Q20 494 21 497Q22 500 22 502Q44 571 132 623Q220 675 327 682H356Q386 683 408 683Q505 683 560 674Q615 664 667 633Q766 571 766 450Q766 416 757 375Q725 236 586 132Q449 29 279 6Q248 1 160 0Q83 0 79 2Q72 6 72 12Q72 23 88 37Q108 56 133 64L144 68L152 88Q247 328 272 587Q272 588 272 590Q275 613 272 613Q272 613 270 613H269Q205 609 168 592Q132 574 119 532Q118 530 116 525Q114 520 113 518Q102 502 80 490Q57 477 37 475ZM663 444Q647 531 573 572Q499 614 383 614Q370 614 370 612Q370 597 355 502Q320 299 242 103L228 69H265Q385 72 481 119Q631 197 660 347Q665 371 665 392V407Q665 433 663 444Z"/></svg>)</span>
+                <span class="ps-eq-no">(2)</span>
+              </p>
+              <p class="ps-eq">
+                <span class="m"><i>f</i><sub><i>i</i></sub> = LLM<sub>ext</sub>(prompt<sub>ext</sub><span class="ins"><span class="op">⊕</span><i>G</i><sub><i>i</i></sub></span>, <i>o</i><sub><i>i</i></sub>, <i>D</i><sub><i>i</i></sub>)</span>
+                <span class="ps-eq-no">(3)</span>
+              </p>
+              <p class="ps-eq">
+                <span class="m"><i>r</i><sub><i>i</i></sub> = LLM<sub>rsn</sub>(prompt<sub>rsn</sub><span class="ins"><span class="op">⊕</span><i>G</i><sub><i>i</i></sub></span>, <i>o</i><sub><i>i</i></sub>, <i>f</i><sub><i>i</i></sub>, <i>S</i>)</span>
+                <span class="ps-eq-no">(4)</span>
+              </p>
+              <p class="ps-eq-note"><span class="m"><i>D</i><sub><i>i</i></sub></span> documents · <span class="m"><i>f</i><sub><i>i</i></sub></span> facts · <span class="m"><i>r</i><sub><i>i</i></sub></span> output of <span class="m"><i>o</i><sub><i>i</i></sub></span> · <span class="m"><i>S</i></span> execution state · <span class="m"><svg class="ps-cal" viewBox="0 -789 771 932" role="img" aria-label="calligraphic D, the corpus"><path transform="scale(1 -1)" d="M37 475Q28 475 23 479Q18 483 19 489Q19 490 20 492Q20 494 21 497Q22 500 22 502Q44 571 132 623Q220 675 327 682H356Q386 683 408 683Q505 683 560 674Q615 664 667 633Q766 571 766 450Q766 416 757 375Q725 236 586 132Q449 29 279 6Q248 1 160 0Q83 0 79 2Q72 6 72 12Q72 23 88 37Q108 56 133 64L144 68L152 88Q247 328 272 587Q272 588 272 590Q275 613 272 613Q272 613 270 613H269Q205 609 168 592Q132 574 119 532Q118 530 116 525Q114 520 113 518Q102 502 80 490Q57 477 37 475ZM663 444Q647 531 573 572Q499 614 383 614Q370 614 370 612Q370 597 355 502Q320 299 242 103L228 69H265Q385 72 481 119Q631 197 660 347Q665 371 665 392V407Q665 433 663 444Z"/></svg></span> corpus</p>
+            </div>
+            <div class="ps-panel ps-figure ps-effect">
+              <p class="ps-fig-title"><span>Which module should read <span class="m"><i>G</i><sub><i>i</i></sub></span>?</span> <span class="ps-fig-note">ΔEM over STRIDE, MuSiQue dev, Qwen3-8B</span></p>
+              <div id="fig-pipeline"></div>
+            </div>
+            <p class="ps-text">
+              <b>Why not in retrieval?</b> In the query, <span class="m"><i>G</i><sub><i>i</i></sub></span> can mix later information needs into the current one.
+              After retrieval, it shapes what the step keeps and writes.
+            </p>
+          </section>
+        </div>
+
+        <div class="ps-col">
+          <section class="ps-section">
+            <h2><span class="ps-num">3</span>Main results</h2>
+            <p class="ps-text">EM, 1,000 test questions each. <b>Bold</b> best, <u>underlined</u> second, Δ under +FG.</p>
+            <div class="ps-panel ps-figure ps-table-wrap"><div id="tbl-results"></div></div>
+            <p class="ps-text">FG improves EM in <b>16 of 18</b> settings (3 baselines × 3 datasets × 2 LLMs). STRIDE+FG is best on average.</p>
+          </section>
+
+          <section class="ps-section">
+            <h2><span class="ps-num">4</span>Analysis</h2>
+            <p class="ps-text">
+              With Qwen3-8B on MuSiQue, FG lifts STRIDE from .288 to <b>.375</b> EM, a relative gain of about 30% at 2, 3 and 4 hops alike.
+            </p>
+            <div class="ps-panel ps-figure ps-depth">
+              <p class="ps-fig-title"><span>MuSiQue EM by gold hop count</span> <span class="legend ps-legend"><span><i class="swatch swatch-base"></i>STRIDE</span><span><i class="swatch swatch-accent"></i>gain with FG</span><span><i class="ps-dp-key">%</i>relative gain</span></span></p>
+              <div id="fig-depth"></div>
+            </div>
+            <p class="ps-text">No extra model calls, and only 2–5% more extractor and reasoner tokens:</p>
+            <div class="ps-panel ps-figure ps-tokens">
+              <p class="ps-fig-title"><span>Extractor and reasoner tokens per question, Qwen3-8B</span> <span id="tokens-legend" class="legend ps-legend"></span></p>
+              <div id="fig-tokens"></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- The one takeaway, under both columns. -->
+      <p class="ps-takeaway ps-final">
+        <b>Takeaway.</b> If the plan is already written, let each step read the rest of it, after retrieval.
+      </p>
+    </main>
+
+    <script type="module" src="./src/poster/main.ts"></script>
+  </body>
+</html>

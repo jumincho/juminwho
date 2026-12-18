@@ -1,0 +1,649 @@
+/* Page layout and the static blocks: top bar, contents, title, sections and figures, BibTeX, back to top, footer. */
+
+/* ---- top bar: back to the portfolio, section links, code and theme ---- */
+
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--topbar-h);
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: saturate(1.6) blur(14px);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  transition: border-color var(--dur-2) var(--ease);
+}
+
+.topbar.is-scrolled {
+  border-bottom-color: var(--border);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: calc(var(--gutter) - 0.5rem);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.25rem;
+  padding: 0 0.85rem 0 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition:
+    border-color var(--dur-1) var(--ease),
+    color var(--dur-1) var(--ease);
+}
+
+.back:hover {
+  border-color: var(--ink-4);
+  color: var(--ink);
+}
+
+.back .icon {
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.back:hover .icon {
+  transform: translateX(-2px);
+}
+
+.wordmark {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition:
+    opacity var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease),
+    visibility var(--dur-2);
+}
+
+/* Hidden means out of the tab order too, until the title has scrolled away. */
+.topbar.is-past-title .wordmark {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.topnav {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+}
+
+.topnav a {
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  font-weight: 550;
+  transition:
+    color var(--dur-1) var(--ease),
+    background-color var(--dur-1) var(--ease);
+}
+
+.topnav a:hover {
+  color: var(--ink);
+}
+
+.topnav a[aria-current] {
+  background: var(--bg-muted);
+  color: var(--ink);
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.theme-toggle .moon,
+:root[data-theme='dark'] .theme-toggle .sun {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .moon {
+  display: block;
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent-fill);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+@media (max-width: 860px) {
+  .topnav {
+    display: none;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .wordmark {
+    display: none;
+  }
+}
+
+/* ---- table of contents in the left margin of wide screens ---- */
+
+.toc {
+  position: fixed;
+  top: calc(var(--topbar-h) + 3rem);
+  left: max(1.5rem, calc((100vw - var(--wide)) / 2 - 13rem));
+  z-index: 10;
+  display: none;
+  width: 11rem;
+}
+
+.toc-title {
+  margin-bottom: 0.6rem;
+  color: var(--ink-4);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.toc ol {
+  display: grid;
+  gap: 0.1rem;
+  border-left: 1px solid var(--border);
+}
+
+.toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 0.3rem 0 0.3rem 0.85rem;
+  border-left: 2px solid transparent;
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  transition:
+    color var(--dur-1) var(--ease),
+    border-color var(--dur-1) var(--ease);
+}
+
+.toc a:hover {
+  color: var(--ink);
+}
+
+.toc a[aria-current] {
+  border-left-color: var(--accent-fill);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Only where the margin beside the wide column is free: no overlap with figures. */
+@media (min-width: 1440px) {
+  .toc {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-2) var(--ease),
+      visibility var(--dur-2);
+  }
+
+  .toc.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* ---- columns ---- */
+
+main {
+  padding-inline: var(--gutter);
+  padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+}
+
+.hero,
+.teaser,
+.section {
+  max-width: var(--wide);
+  margin-inline: auto;
+}
+
+/* ---- title block ---- */
+
+.hero {
+  padding-top: calc(var(--topbar-h) + clamp(2.5rem, 1.75rem + 4vw, 5.5rem));
+  text-align: center;
+}
+
+/* The glow and the grid behind the title. The hero box is only as wide as the figures, so the glow is
+   placed against the page itself (no positioned ancestor) and spans the whole window, under the content. */
+
+.hero-glow {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 46rem;
+  background:
+    radial-gradient(42rem 24rem at 50% 4rem, var(--accent-tint), transparent 70%),
+    linear-gradient(to bottom, transparent, var(--bg) 92%),
+    repeating-linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 0 1px, transparent 1px 72px);
+  mask-image: radial-gradient(60rem 34rem at 50% 0, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(60rem 34rem at 50% 0, #000 30%, transparent 75%);
+}
+
+/* The conference's own logo, one image per theme (the dark one has light lettering). */
+.venue {
+  display: flex;
+  justify-content: center;
+}
+
+.venue-logo {
+  width: auto;
+  height: clamp(4rem, 3.5rem + 1.6vw, 5rem);
+}
+
+.venue-logo.for-dark,
+:root[data-theme='dark'] .venue-logo.for-light {
+  display: none;
+}
+
+:root[data-theme='dark'] .venue-logo.for-dark {
+  display: block;
+}
+
+.hero h1 {
+  max-width: var(--wide);
+  margin: 1.4rem auto 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 1.2rem + 2.3vw, 2.6rem);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* On wide screens the title breaks where the phrase does. */
+@media (min-width: 760px) {
+  .title-line {
+    display: block;
+  }
+}
+
+.authors {
+  margin-top: 1.35rem;
+  font-size: clamp(1.02rem, 0.97rem + 0.25vw, 1.125rem);
+}
+
+.authors a {
+  color: var(--link);
+  white-space: nowrap;
+}
+
+.authors a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.authors sup,
+.affiliations sup {
+  margin-left: 0.06em;
+  color: var(--ink-3);
+  font-size: 0.68em;
+}
+
+.affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1rem 1.1rem;
+  margin-top: 0.4rem;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.affiliations sup {
+  margin: 0 0.12em 0 0;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* ---- teaser: a card, its caption along the bottom ---- */
+
+.teaser {
+  margin-top: clamp(2.5rem, 2rem + 3vw, 4rem);
+}
+
+.hero-frame {
+  margin: 0;
+}
+
+.hero-visual {
+  position: relative;
+  aspect-ratio: 1000 / 300;
+  /*
+   * Tall enough that the running step's card always clears the key along the bottom. The width is
+   * set, so the ratio cannot turn that height into a width wider than the card.
+   */
+  width: 100%;
+  min-height: 15.75rem;
+  overflow: hidden;
+}
+
+.hero-caption {
+  padding: 0.95rem 1.25rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-soft);
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .hero-visual {
+    aspect-ratio: 360 / 300;
+  }
+}
+
+/* ---- sections: a heading and text in the reading column, figures wider ---- */
+
+.section {
+  padding-top: clamp(3rem, 2.25rem + 3vw, 4.5rem);
+}
+
+.section > h2,
+.section > .prose,
+.section > .bibtex {
+  max-width: var(--col);
+  margin-inline: auto;
+}
+
+.section > h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.85rem);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.section > * + * {
+  margin-top: 2.25rem;
+}
+
+.section > h2 + * {
+  margin-top: 0.9rem;
+}
+
+/* ---- figures: a card (base.css), then the caption in the reading column ---- */
+
+/* Each figure lays itself out from its card's width, not the window's. (Only the card: the figure around it
+   is a subgrid in the side-by-side row, and a container's layout containment would break that.) */
+.figure-frame {
+  container-type: inline-size;
+}
+
+.figure-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  max-width: 100%;
+}
+
+.fig figcaption,
+.fig-note {
+  max-width: var(--col);
+  margin: 1rem auto 0;
+  color: var(--ink-3);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.fig figcaption b {
+  color: var(--ink-2);
+  font-weight: 650;
+}
+
+.fig-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+}
+
+@media (min-width: 900px) {
+  /* Side by side, the two cards share their rows: same height, and the captions line up. */
+  .fig-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
+    gap: 0 1.5rem;
+  }
+
+  .fig-row .fig {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+
+  .fig-row figcaption {
+    margin-left: 0;
+  }
+
+  /* Half-width cards: a little less padding, so the charts keep room for their numbers. */
+  .fig-row .figure-body {
+    padding: 1.25rem;
+  }
+}
+
+/* Table 2, folded away under the chart that summarises it. */
+.more > summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: var(--col);
+  margin-inline: auto;
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+
+.more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.more > summary::before {
+  content: '';
+  width: 0.4rem;
+  height: 0.4rem;
+  margin: 0 0.1rem 0 0.15rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.more[open] > summary::before {
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+
+.more > summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.more[open] > summary {
+  margin-bottom: 1.25rem;
+}
+
+.more .table-wrap {
+  padding: 0.35rem 0.6rem 0.9rem;
+}
+
+/* ---- citation: BibTeX on a card ---- */
+
+.bibtex {
+  margin-top: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-l);
+  background: var(--bg-soft);
+  overflow: hidden;
+}
+
+.bibtex-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0.6rem 0.6rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-3);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.bibtex pre {
+  padding: 1.1rem 1.2rem 1.25rem;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+
+.copy.is-done {
+  border-color: color-mix(in srgb, var(--accent-fill) 55%, var(--border));
+  color: var(--accent);
+}
+
+/* ---- back to top: a round button in the bottom right, ringed by reading progress ---- */
+
+.to-top {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  color: var(--ink);
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.92);
+  transition:
+    opacity var(--dur-2) var(--ease),
+    transform var(--dur-2) var(--ease),
+    visibility var(--dur-2);
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.to-top:hover {
+  color: var(--accent);
+}
+
+.to-top > * {
+  grid-area: 1 / 1;
+}
+
+.to-top-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.to-top-ring circle {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 2.5;
+}
+
+.to-top-ring .to-top-bar {
+  stroke: var(--accent-fill);
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - 100 * var(--progress, 0));
+  stroke-linecap: round;
+}
+
+/* ---- footer ---- */
+
+.footer {
+  padding: 1.75rem var(--gutter) 2.25rem;
+  border-top: 1px solid var(--border);
+  color: var(--ink-4);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Room for the back-to-top button, which floats over the bottom right. */
+@media (max-width: 760px) {
+  .footer {
+    padding-bottom: 5rem;
+  }
+}
+
+/* ---- print: the text and the figures, without chrome ---- */
+
+@media print {
+  .topbar,
+  .toc,
+  .hero-glow,
+  .links,
+  .figure-tools,
+  .to-top,
+  .copy {
+    display: none !important;
+  }
+
+  .hero {
+    padding-top: 1rem;
+  }
+
+  .figure-frame {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

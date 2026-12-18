@@ -1,0 +1,186 @@
+.footer {
+  position: relative;
+  margin-top: clamp(4rem, 3rem + 4vw, 7rem);
+  background: var(--bg-sunk);
+}
+
+/*
+ * The top edge is a cloud: a row of soft bumps with a fainter, larger row
+ * behind it. Where the footer can clip sideways, each row reaches one tile
+ * past the page, so sliding it by one tile loops without a seam.
+ */
+.footer::before,
+.footer::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  left: 0;
+  pointer-events: none;
+}
+
+@supports (overflow-x: clip) {
+  .footer {
+    overflow-x: clip;
+  }
+
+  .footer::before {
+    right: -64px;
+  }
+
+  .footer::after {
+    right: -44px;
+  }
+}
+
+.footer::before {
+  height: 32px;
+  background: radial-gradient(circle at 50% 100%, var(--bg-sunk) 31px, transparent 32px) 0 0 / 64px 32px repeat-x;
+  opacity: 0.5;
+}
+
+.footer::after {
+  height: 22px;
+  background: radial-gradient(circle at 50% 100%, var(--bg-sunk) 21px, transparent 22px) 0 0 / 44px 22px repeat-x;
+}
+
+/* Above both rows of bumps, so Mongle sits on the cloud rather than in it. */
+.inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-5) var(--space-8);
+  text-align: center;
+}
+
+.mascot {
+  width: 72px;
+  height: 72px;
+  margin-top: calc(-1 * var(--space-8));
+  filter: drop-shadow(0 8px 12px rgb(var(--shadow-rgb) / 0.2));
+}
+
+.signOff {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 500;
+}
+
+/* Each sentence stays whole, so a narrow screen breaks between them. */
+.signOff span {
+  display: inline-block;
+}
+
+/* AI agent invites: a small caption and one tinted pill per app, wrapping under the caption on phones. */
+.invites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block: var(--space-2) var(--space-1);
+}
+
+.invitesTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.invitesTitle svg {
+  width: 16px;
+  height: 16px;
+}
+
+.inviteList {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.invite {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.25rem;
+  padding: 4px 12px 4px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--tone);
+  color: var(--tone-ink);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--dur) var(--ease-spring),
+    box-shadow var(--dur) var(--ease-out);
+}
+
+.invite:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* The invite code as a small chip of the page colour inside the pill. */
+.code {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.arrow {
+  width: 14px;
+  height: 14px;
+  opacity: 0.7;
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (overflow-x: clip) {
+    .footer::before {
+      animation: drift-wide 16s linear infinite;
+    }
+
+    .footer::after {
+      animation: drift-narrow 11s linear infinite;
+    }
+  }
+
+  .mascot {
+    animation: bob 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes drift-wide {
+  to {
+    transform: translateX(-64px);
+  }
+}
+
+@keyframes drift-narrow {
+  to {
+    transform: translateX(-44px);
+  }
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-6px) rotate(4deg);
+  }
+}

@@ -1,0 +1,198 @@
+/*
+ * Design tokens: every colour, size, radius and timing the components use.
+ * docs/DESIGN.md explains the rules behind them.
+ *
+ * Light ("cream morning") is the default. Dark ("cocoa night") applies when
+ * <html data-theme="dark">, which index.html sets before first paint from the
+ * stored choice or the operating system.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ---- surfaces & ink ---- */
+  --bg: #fff8f0;
+  --bg-sunk: #fbeee1;
+  --surface: #fffdf9;
+  --surface-glass: rgb(255 253 249 / 0.72);
+  --ink: #45352b;
+  --ink-soft: #6b5749;
+  --ink-faint: #7a6456;
+  --line: #f0e1d2;
+  --line-strong: #e3cdb9;
+
+  /* ---- accents ---- */
+  --accent: #ae4b33; /* link hover, focus ring */
+  --alias: #d2603f; /* "JUMIN WHO?", display sizes only (3.6:1) */
+  --highlight: #ffe2a3; /* marker stroke behind emphasised words */
+  --cloud: #ffffff;
+  --selection: rgb(255 179 143 / 0.45);
+
+  /* ---- pastel tones: tint (a surface), ink (text on the tint), pop (decoration) ---- */
+  --peach: #ffe8d9;
+  --peach-ink: #a8492e;
+  --peach-pop: #ffb38f;
+  --butter: #fff2cc;
+  --butter-ink: #8a6412;
+  --butter-pop: #f7cf6a;
+  --sage: #e4f1de;
+  --sage-ink: #3f7447;
+  --sage-pop: #a8d5a0;
+  --sky: #deeef8;
+  --sky-ink: #2f6b96;
+  --sky-pop: #9ccbf0;
+  --lilac: #ede7fa;
+  --lilac-ink: #6a55b8;
+  --lilac-pop: #c2b2f7;
+  --rose: #ffe4ea;
+  --rose-ink: #a33d5c;
+  --rose-pop: #f7aec0;
+  /* Meta's blue (hue 217), softened like the six families. Only for the Muse from Meta invite. */
+  --meta: #e3ecfd;
+  --meta-ink: #1659c2;
+  --meta-pop: #93b6f5;
+
+  /* ---- backdrop ---- */
+  --blob-a: #ffd3bb;
+  --blob-b: #ffe6a1;
+  --blob-c: #d3ebcb;
+  --blob-d: #e2d8fb;
+  --blob-opacity: 0.8;
+  --grain-opacity: 0.06;
+  --grain-blend: multiply;
+
+  /* ---- shadows: warm and stacked, never grey ---- */
+  --shadow-rgb: 124 76 44;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-rgb) / 0.06), 0 4px 10px -4px rgb(var(--shadow-rgb) / 0.12);
+  --shadow-md: 0 2px 4px rgb(var(--shadow-rgb) / 0.05), 0 14px 30px -14px rgb(var(--shadow-rgb) / 0.26);
+  --shadow-lg: 0 4px 12px rgb(var(--shadow-rgb) / 0.06), 0 30px 60px -26px rgb(var(--shadow-rgb) / 0.38);
+
+  /* ---- type ---- */
+  /*
+   * Latin comes from Fredoka and Nunito. The rest falls through to the system
+   * fonts for the page language (`--font-cjk`, set below per <html lang>).
+   * The Noto names are what the GitHub profile generator lays cards out with.
+   */
+  --cjk-ko: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR Variable', 'Noto Sans KR';
+  --cjk-ja: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Meiryo', 'Yu Gothic', 'Noto Sans JP Variable',
+    'Noto Sans JP';
+  --cjk-sc: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC Variable', 'Noto Sans SC';
+  --cjk-hk: 'PingFang HK', 'Microsoft JhengHei', 'Noto Sans HK Variable', 'Noto Sans HK', 'Noto Sans TC';
+  --font-cjk: var(--cjk-ko);
+  --font-display: 'Fredoka Variable', 'Jua', var(--font-cjk), 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Variable', var(--font-cjk), ui-rounded, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-xs: 0.8125rem; /* 13px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-md: 1.125rem; /* 18px */
+  --text-lg: 1.3125rem; /* 21px */
+  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 1.875rem); /* 24 → 30px */
+  --text-hero: clamp(2.75rem, 1.5rem + 5.2vw, 5.25rem); /* 44 → 84px */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.35;
+  --leading-body: 1.65;
+
+  /* ---- space (4px base) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* ---- shape ---- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 36px;
+  --radius-pill: 999px;
+  /* Three blob outlines. The morph animations cycle between them. */
+  --blob-1: 58% 42% 55% 45% / 50% 56% 44% 50%;
+  --blob-2: 44% 56% 42% 58% / 58% 44% 56% 42%;
+  --blob-3: 52% 48% 60% 40% / 42% 60% 40% 58%;
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 560ms;
+
+  /* ---- layout ---- */
+  --page: 72rem; /* 1152px */
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 4.5rem; /* floating bar plus its offset */
+}
+
+/* Han characters look different in each language, so each page asks for its own fonts. */
+:root:lang(ja) {
+  --font-cjk: var(--cjk-ja);
+}
+
+:root:lang(zh-CN) {
+  --font-cjk: var(--cjk-sc);
+}
+
+:root:lang(zh-HK) {
+  --font-cjk: var(--cjk-hk);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #1e1916;
+  --bg-sunk: #171310;
+  --surface: #2a231f;
+  --surface-glass: rgb(42 35 31 / 0.72);
+  --ink: #f7ecdf;
+  --ink-soft: #cdbbaa;
+  --ink-faint: #ad9a8a;
+  --line: #3b312b;
+  --line-strong: #4d4038;
+
+  --accent: #ffb08c;
+  --alias: #ffb08c;
+  --highlight: rgb(244 208 122 / 0.3);
+  --cloud: #4a4160;
+  --selection: rgb(255 176 140 / 0.3);
+
+  --peach: #3a2a22;
+  --peach-ink: #ffb08c;
+  --peach-pop: #d9825f;
+  --butter: #372f1e;
+  --butter-ink: #f4d07a;
+  --butter-pop: #c9a14a;
+  --sage: #253128;
+  --sage-ink: #a6d7a1;
+  --sage-pop: #6fa56c;
+  --sky: #212e37;
+  --sky-ink: #9ccbf0;
+  --sky-pop: #5f93bd;
+  --lilac: #2c283b;
+  --lilac-ink: #c2b2f7;
+  --lilac-pop: #8a78c9;
+  --rose: #38262d;
+  --rose-ink: #f7aec0;
+  --rose-pop: #c5718a;
+  --meta: #1c2840;
+  --meta-ink: #93bbff;
+  --meta-pop: #4f7fd1;
+
+  --blob-a: #6a3a26;
+  --blob-b: #5a4520;
+  --blob-c: #25402d;
+  --blob-d: #3a2f58;
+  --blob-opacity: 0.55;
+  --grain-opacity: 0.08;
+  --grain-blend: soft-light;
+
+  --shadow-rgb: 0 0 0;
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-rgb) / 0.3), 0 4px 10px -4px rgb(var(--shadow-rgb) / 0.4);
+  --shadow-md: 0 2px 4px rgb(var(--shadow-rgb) / 0.25), 0 14px 30px -14px rgb(var(--shadow-rgb) / 0.6);
+  --shadow-lg: 0 4px 12px rgb(var(--shadow-rgb) / 0.3), 0 30px 60px -26px rgb(var(--shadow-rgb) / 0.75);
+}

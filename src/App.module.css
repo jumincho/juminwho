@@ -1,0 +1,4 @@
+.main {
+  display: grid;
+  gap: clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+}

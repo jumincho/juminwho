@@ -1,0 +1,17 @@
+# Dependencies and build output
+node_modules
+dist
+dist-poster
+*.local
+
+# Logs
+*.log
+
+# Editors and OS files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Screenshots from npm run snapshots
+snapshots

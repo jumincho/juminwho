@@ -1,0 +1,198 @@
+/* Base elements and a few shared utilities. Tokens live in tokens.css, tone scopes in tones.css. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* The page colour sits on <html> only: a body background would paint over the backdrop. */
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--bg);
+  scroll-padding-top: calc(var(--header-h) + var(--space-4));
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/*
+ * A theme change the system makes, or a click where view transitions do not
+ * run, fades the page colours. During a view transition the new theme must be
+ * final at once, so the fade steps aside.
+ */
+:root:not([data-transition]),
+:root:not([data-transition]) body {
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Korean breaks between words, not syllables. Chinese and Japanese break between characters (below). */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* Korean headings are in Jua, which has one weight. A faked bold would smear it. */
+:lang(ko) {
+  font-synthesis-weight: none;
+}
+
+:lang(ja),
+:lang(zh) {
+  word-break: normal;
+  line-break: strict;
+}
+
+/* Japanese breaks between phrases where the browser can tell them (Chromium), not inside words. */
+:lang(ja) {
+  word-break: auto-phrase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--selection);
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.link:focus-visible {
+  border-radius: 4px;
+}
+
+/*
+ * View transitions (src/lib/motion.ts). Switching the language cross-fades the
+ * page (the browser's default). Switching the theme reveals the new one in a
+ * circle growing from the toggle, so neither snapshot fades.
+ */
+:root[data-transition='theme']::view-transition-old(root),
+:root[data-transition='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---- utilities ---- */
+
+/* Page-width column with side gutters. */
+.page {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Inline text link: a soft marker underline that turns wavy on hover. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: var(--link-line, var(--peach-pop));
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.22em;
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+  text-decoration-style: wavy;
+  text-decoration-thickness: 0.08em;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---- print: a plain CV on white paper ---- */
+
+@media print {
+  :root {
+    --bg: #fff;
+    --surface: #fff;
+    --tone: #fff;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+  }
+
+  header,
+  button,
+  .skip-link {
+    display: none !important;
+  }
+
+  section {
+    break-inside: avoid;
+  }
+}
